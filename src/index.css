@@ -1,3 +1,6 @@
+/* ========================
+   GLOBAL RESET & BASE
+   ======================== */
 * {
     box-sizing: border-box;
 }
@@ -7,12 +10,18 @@ body {
     margin: 0;
 }
 
+/* ========================
+   MAIN LAYOUT
+   ======================== */
 main {
     margin-inline: auto;
     padding: 36px;
     max-width: 600px;
 }
 
+/* ========================
+   HEADER
+   ======================== */
 .header {
     display: flex;
     align-items: center;
@@ -32,6 +41,9 @@ main {
     margin-right: auto;
 }
 
+/* ========================
+   FORM
+   ======================== */
 .form {
     display: grid;
     grid-template: auto auto / 1fr 1fr;
@@ -56,11 +68,15 @@ main {
     cursor: pointer;
 }
 
-.form input, .form button {
+.form input,
+.form button {
     min-height: 40px;
     font-family: "Karla", sans-serif;
 }
 
+/* ========================
+   MEME DISPLAY
+   ======================== */
 .meme {
     position: relative;
     display: flex;
@@ -97,10 +113,72 @@ main {
         2px 2px 5px #000;
 }
 
+/* ========================
+   TEXT POSITION HELPERS
+   ======================== */
 .bottom {
     bottom: 0;
 }
 
 .top {
     top: 0;
+}
+
+/* ========================
+   MEDIA QUERY — TABLET
+   (max-width: 768px)
+   ======================== */
+@media (max-width: 768px) {
+    main {
+        padding: 24px;
+        max-width: 100%;
+    }
+
+    .header > h1 {
+        font-size: 1.1rem;
+    }
+
+    .meme span {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================
+   MEDIA QUERY — MOBILE
+   (max-width: 480px)
+   ======================== */
+@media (max-width: 480px) {
+    main {
+        padding: 16px;
+    }
+
+    .header {
+        height: 55px;
+        padding: 12px;
+    }
+
+    .header > h1 {
+        font-size: 1rem;
+    }
+
+    .form {
+        grid-template: auto / 1fr;
+        gap: 12px;
+    }
+
+    .form button {
+        grid-column: 1 / -1;
+        font-size: 0.95rem;
+    }
+
+    .form input,
+    .form button {
+        min-height: 45px;
+    }
+
+    .meme span {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+        margin-block: 8px;
+    }
 }
